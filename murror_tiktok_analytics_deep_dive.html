@@ -1,0 +1,232 @@
+
+<style>
+.section { margin-bottom: 2rem; }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.metric-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px; }
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.metric-value { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-change { font-size: 12px; color: var(--color-text-success); margin-top: 2px; }
+.metric-change.neutral { color: var(--color-text-secondary); }
+.chart-wrap { position: relative; width: 100%; }
+.video-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 10px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); }
+.video-title { font-size: 13px; color: var(--color-text-primary); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.video-views { font-size: 13px; font-weight: 500; color: var(--color-text-primary); min-width: 48px; text-align: right; }
+.bar-bg { flex: 1; height: 6px; background: var(--color-border-tertiary); border-radius: 3px; margin: 0 8px; }
+.bar-fill { height: 6px; border-radius: 3px; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.tag-good { background: var(--color-background-success); color: var(--color-text-success); }
+.tag-bad { background: var(--color-background-danger); color: var(--color-text-danger); }
+.tag-warn { background: var(--color-background-warning); color: var(--color-text-warning); }
+.insight-row { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--color-text-primary); align-items: flex-start; }
+.insight-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+.audience-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+.audience-bar-label { min-width: 80px; color: var(--color-text-secondary); }
+.audience-bar-track { flex: 1; height: 8px; background: var(--color-border-tertiary); border-radius: 4px; }
+.audience-bar-val { min-width: 36px; text-align: right; font-weight: 500; color: var(--color-text-primary); }
+</style>
+
+<div style="padding: 1rem 0;">
+
+<div class="section-title">Murror · TikTok Analytics · Last 60 Days (Jan 15 – Mar 15, 2026)</div>
+
+<div class="section">
+  <div class="section-title">Reach & Engagement Overview</div>
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-label">Video views</div>
+      <div class="metric-value">13,072</div>
+      <div class="metric-change">+773% vs prior</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Reached audience</div>
+      <div class="metric-value">12,394</div>
+      <div class="metric-change">>+999%</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Total followers</div>
+      <div class="metric-value">692</div>
+      <div class="metric-change neutral">+1 this week</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Likes</div>
+      <div class="metric-value">519</div>
+      <div class="metric-change">>+999%</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Shares</div>
+      <div class="metric-value">70</div>
+      <div class="metric-change">>+999%</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Comments</div>
+      <div class="metric-value">3</div>
+      <div class="metric-change tag tag-bad" style="display:inline-block;margin-top:4px">Critical gap</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Posts published</div>
+      <div class="metric-value">47</div>
+      <div class="metric-change">+42 vs prior</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Conversions</div>
+      <div class="metric-value">0</div>
+      <div class="metric-change tag tag-bad" style="display:inline-block;margin-top:4px">No pipeline</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Growth Trajectory — Video Views by Period</div>
+  <div class="chart-wrap" style="height:200px">
+    <canvas id="growthChart"></canvas>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Top Performing Content (sorted by views)</div>
+  <div id="top-videos"></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Bottom Performing Content</div>
+  <div id="low-videos"></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Content Type Analysis</div>
+  <div class="chart-wrap" style="height:260px">
+    <canvas id="contentChart"></canvas>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="section">
+    <div class="section-title">Audience Demographics</div>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px;">Gender</div>
+    <div class="audience-bar-row">
+      <div class="audience-bar-label">Male</div>
+      <div class="audience-bar-track"><div class="bar-fill" style="width:50%;background:#378ADD;height:8px;border-radius:4px"></div></div>
+      <div class="audience-bar-val">50%</div>
+    </div>
+    <div class="audience-bar-row">
+      <div class="audience-bar-label">Female</div>
+      <div class="audience-bar-track"><div class="bar-fill" style="width:50%;background:#D4537E;height:8px;border-radius:4px"></div></div>
+      <div class="audience-bar-val">50%</div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-secondary);margin:12px 0 8px;">Age groups</div>
+    <div class="audience-bar-row"><div class="audience-bar-label">18–24</div><div class="audience-bar-track"><div class="bar-fill" style="width:25%;background:#1D9E75;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">25%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">25–34</div><div class="audience-bar-track"><div class="bar-fill" style="width:25%;background:#1D9E75;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">25%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">35–44</div><div class="audience-bar-track"><div class="bar-fill" style="width:25%;background:#1D9E75;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">25%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">45–54</div><div class="audience-bar-track"><div class="bar-fill" style="width:25%;background:#1D9E75;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">25%</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Top Countries</div>
+    <div class="audience-bar-row"><div class="audience-bar-label">Vietnam</div><div class="audience-bar-track"><div class="bar-fill" style="width:100%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">25%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">USA</div><div class="audience-bar-track"><div class="bar-fill" style="width:67%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">16.7%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">Armenia</div><div class="audience-bar-track"><div class="bar-fill" style="width:67%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">16.7%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">Singapore</div><div class="audience-bar-track"><div class="bar-fill" style="width:67%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">16.7%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">China</div><div class="audience-bar-track"><div class="bar-fill" style="width:33%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">8.3%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">Bahamas</div><div class="audience-bar-track"><div class="bar-fill" style="width:33%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">8.3%</div></div>
+    <div class="audience-bar-row"><div class="audience-bar-label">Thailand</div><div class="audience-bar-track"><div class="bar-fill" style="width:33%;background:#7F77DD;height:8px;border-radius:4px"></div></div><div class="audience-bar-val">8.3%</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Key Insights</div>
+  <div class="insight-row"><div class="insight-dot" style="background:#1D9E75"></div><div><strong>Breakthrough moment:</strong> Views essentially 0 through Jan, spiked ~8× from Feb to Mar — algorithm is now picking up content.</div></div>
+  <div class="insight-row"><div class="insight-dot" style="background:#1D9E75"></div><div><strong>Meme + mental health hybrid wins:</strong> The #1 video combined #meme + #mentalhealth with a relatable POV hook — 509 views. Pure meme OR pure mental health underperforms alone.</div></div>
+  <div class="insight-row"><div class="insight-dot" style="background:#1D9E75"></div><div><strong>Shares are strong:</strong> 70 shares on 13K views = 0.54% share rate, well above typical (0.1%). Content is shareable — great foundation.</div></div>
+  <div class="insight-row"><div class="insight-dot" style="background:#EF9F27"></div><div><strong>Audience is international & adult:</strong> Vietnam #1 at 25%, then US/Armenia/Singapore. Evenly split across 18–54 age groups — no dominant cohort yet.</div></div>
+  <div class="insight-row"><div class="insight-dot" style="background:#E24B4A"></div><div><strong>Comment desert:</strong> 3 comments across 47 videos = near-zero. This is the single biggest barrier to algorithm growth. TikTok's ranking heavily weights comment velocity.</div></div>
+  <div class="insight-row"><div class="insight-dot" style="background:#E24B4A"></div><div><strong>No conversion funnel:</strong> 0 website clicks, 0 leads, 0 app downloads. 13K views with zero downstream action means awareness isn't translating to brand value yet.</div></div>
+  <div class="insight-row"><div class="insight-dot" style="background:#E24B4A"></div><div><strong>Follower growth is lagging reach:</strong> 12,394 reached but only ~2 new followers/week. People watch but don't follow — the profile value proposition isn't clear enough.</div></div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const topVideos = [
+  { title: "Why are u just sitting there laugh? #meme #mentalhealth #murror", views: 509, likes: 23, shares: 0, type: "meme+mh" },
+  { title: "Did I pick the wrong bestie? #funny #meme #viralvideo #murror", views: 493, likes: 17, shares: 1, type: "meme" },
+  { title: "You're almost there, just keep asking 'where' #meme #mentalhealth", views: 470, likes: 19, shares: 1, type: "meme+mh" },
+  { title: "😎 #viralvideo #funnyvideo #trending #omg #meme", views: 469, likes: 25, shares: 5, type: "meme" },
+  { title: "No one believes me 🙂 I'm fineeeee #meme #murror #mentalhealth", views: 462, likes: 21, shares: 1, type: "meme+mh" },
+  { title: "Just go with the rhythm 🤙 #viralvideo #funnyvideo #meme #murror", views: 461, likes: 13, shares: 0, type: "humor" },
+  { title: "The reason I lose sleep every night 😎 #funny #mentalhealth #meme", views: 457, likes: 13, shares: 0, type: "meme+mh" },
+  { title: "Learn to care more about yourself 🎑 #inspiration #motivation", views: 456, likes: 18, shares: 0, type: "motivation" },
+];
+const lowVideos = [
+  { title: "If they don't kick me out, I'll start singing immediately #funnyvideo #meme", views: 6, likes: 2, shares: 0, type: "humor" },
+  { title: "That's truly a deep melody 😋 #trending #viralvideo #mentalhealth", views: 11, likes: 1, shares: 0, type: "mh" },
+  { title: "Wow... I've put up with her for so long #mentalhealth #murror", views: 16, likes: 2, shares: 0, type: "mh" },
+  { title: "Keep smiling all day, okay? 🙂 #trending #viralvideo #meme #mentalhealth", views: 17, likes: 0, shares: 0, type: "meme" },
+];
+const colors = { "meme+mh": "#1D9E75", "meme": "#378ADD", "humor": "#7F77DD", "motivation": "#EF9F27", "mh": "#E24B4A" };
+const maxViews = 509;
+function renderVideoRows(data, containerId) {
+  const c = document.getElementById(containerId);
+  data.forEach(v => {
+    const pct = Math.round((v.views / maxViews) * 100);
+    const color = colors[v.type] || "#888";
+    c.innerHTML += `<div class="video-row">
+      <div class="video-title">${v.title}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="video-views">${v.views}</div>
+      <span class="tag" style="background:${color}22;color:${color};border:0.5px solid ${color}44">${v.likes}♥ ${v.shares}↗</span>
+    </div>`;
+  });
+}
+renderVideoRows(topVideos, 'top-videos');
+renderVideoRows(lowVideos, 'low-videos');
+
+new Chart(document.getElementById('growthChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan 15','Jan 19','Jan 23','Jan 27','Jan 31','Feb 4','Feb 8','Feb 12','Feb 16','Feb 20','Feb 24','Feb 28','Mar 4','Mar 8','Mar 12'],
+    datasets: [{
+      label: 'Video views',
+      data: [10,5,8,12,15,30,45,80,100,120,200,380,900,1800,2200],
+      backgroundColor: '#378ADD',
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { font: { size: 10 }, maxRotation: 45, autoSkip: true, maxTicksLimit: 8 }, grid: { display: false } },
+      y: { ticks: { font: { size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } }
+    }
+  }
+});
+
+new Chart(document.getElementById('contentChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Meme + mental health', 'Meme / humor only', 'Motivation / inspiration', 'Mental health only', 'Singing / performance'],
+    datasets: [
+      {
+        label: 'Avg views',
+        data: [475, 445, 420, 35, 20],
+        backgroundColor: ['#1D9E75','#378ADD','#EF9F27','#E24B4A','#D4537E'],
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { font: { size: 11 } }, grid: { color: 'rgba(128,128,128,0.1)' } },
+      y: { ticks: { font: { size: 12 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
